@@ -16,7 +16,7 @@ spot order is the $1 far-below-touch bind limit, which never fills.
 
 - `bot.mjs` — live bot, one tick per run (Node 22+, stdlib only).
   Env: `CT_API_KEY`, `RACE_COMMIT8`, optional `BOT_STATE`, `CT_API_URL`.
-  Prices from Hyperliquid's public allMids endpoint.
+  Prices from Coinbase Exchange public tickers.
 - `bind.mjs` — places the far-below-touch resting bind order and writes
   `PREDICTED.json`.
 - `main.ts` — sandbox entrypoint; copies `PREDICTED.json` to `/output`.

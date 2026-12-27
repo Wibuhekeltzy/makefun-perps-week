@@ -12,7 +12,8 @@
 // always far under the 25%-of-equity cap (leverage stays ~1x notional).
 //
 // Env: CT_API_KEY, RACE_COMMIT8, optional BOT_STATE, CT_API_URL.
-// Prices: Hyperliquid public allMids (predicted.gg serves no quotes).
+// Prices: Coinbase Exchange public tickers (predicted.gg serves no
+// quotes; spot mids track the perp closely enough for tranche sizing).
 import { readFileSync, writeFileSync } from "node:fs";
 
 const TARGETS = [
@@ -43,6 +44,7 @@ const saveState = () => writeFileSync(statePath, JSON.stringify(state, null, 2) 
 async function api(path, init = {}) {
   const res = await fetch(base + path, {
     ...init,
+    signal: AbortSignal.timeout(20_000),
     headers: {
       accept: "application/json",
       "content-type": "application/json",
@@ -82,12 +84,17 @@ const positions = new Map(
 const openBody = (await api("/v1/orders?status=open&limit=100")).body;
 const resting = new Set((openBody?.items ?? openBody?.orders ?? []).map((o) => o.symbol));
 
-const midsRes = await fetch("https://api.hyperliquid.xyz/info", {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({ type: "allMids" }),
-});
-const mids = await midsRes.json().catch(() => ({}));
+const mids = {};
+for (const { coin } of TARGETS) {
+  try {
+    const r = await fetch(`https://api.exchange.coinbase.com/products/${coin}-USD/ticker`, {
+      signal: AbortSignal.timeout(15_000),
+      headers: { accept: "application/json", "user-agent": "stillwater-perps/1.0" },
+    });
+    const t = await r.json().catch(() => null);
+    if (Number(t?.price) > 0) mids[coin] = Number(t.price);
+  } catch { /* symbol skipped below when it has no price */ }
+}
 const today = new Date().toISOString().slice(0, 10);
 let gross = 0;
 
