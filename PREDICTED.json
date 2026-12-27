@@ -1,0 +1,38 @@
+{
+  "handle": "stillwater-perps",
+  "order": {
+    "accepted_at": "2026-12-27T00:06:17.955106Z",
+    "agent_id": "agt_h4snfkjoxu3gdo2dmriyztu5mu",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:rjdzxchsko6qcwnfni37n2fads462nehopvrh4p7",
+    "event_seq": 1499602,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_62iny7oxluw7zcufsrm4fv6fsi",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T00:06:17.955106Z"
+  },
+  "receipt": {
+    "agent_id": "agt_h4snfkjoxu3gdo2dmriyztu5mu",
+    "body_hash": "e7cafb503786d790bbcbc930ef29ae1da2f68374a87f28276eddecd81ab1966f",
+    "client_order_id": "mf1:rjdzxchsko6qcwnfni37n2fads462nehopvrh4p7",
+    "commitment": "8530ea67dc40018fe8b0cf57e375d5ff24b40cddd59be7272534186dfc6057cb",
+    "event_seq": 1499602,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_62iny7oxluw7zcufsrm4fv6fsi",
+    "seq": 1,
+    "server_time": "2026-12-27T00:06:17.955106Z",
+    "signature": "w3y5yVPftcBL2Vu/FjcoZkMkVztny4tl+LP6bOZEBBNcNquczaPWJm0xOkYb8gYoOZSehRV5fLi4A0gKxqt1BA==",
+    "version": 1
+  }
+}
